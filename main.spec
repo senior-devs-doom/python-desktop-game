@@ -2,8 +2,7 @@
 # Build: pyinstaller main.spec   ->   dist/20 seconds 2 die/
 import os
 
-assets = [(os.path.join('assets', f), 'assets') for f in os.listdir('assets')
-          if os.path.isfile(os.path.join('assets', f)) and not f.endswith('.mp3')]  # skip unused mp3 and oldassets/
+assets = [(os.path.join('assets', f), 'assets') for f in os.listdir('assets')]
 
 a = Analysis(
     ['main.py'],

@@ -16,9 +16,7 @@ RUN FROM SOURCE :
     pip install -r requirements.txt
     python main.py
 
-TESTS : `python -m unittest discover tests`
-
-BUILD THE .EXE : `pip install -r requirements-dev.txt` then `pyinstaller main.spec` -> `dist/20 seconds 2 die/`
+BUILD THE .EXE : `pip install pyinstaller` then `pyinstaller main.spec` -> `dist/20 seconds 2 die/`
 
 SETTINGS :
 
