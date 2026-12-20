@@ -1,11 +1,15 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Build: pyinstaller main.spec   ->   dist/20 seconds 2 die/
+import os
 
+assets = [(os.path.join('assets', f), 'assets') for f in os.listdir('assets')
+          if os.path.isfile(os.path.join('assets', f)) and not f.endswith('.mp3')]  # skip unused mp3 and oldassets/
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=assets + [('game/sprites.json', 'game')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -18,21 +22,15 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
     [],
-    name='main',
+    exclude_binaries=True,
+    name='20 seconds 2 die',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
-    runtime_tmpdir=None,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
     icon=['player.ico'],
 )
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='20 seconds 2 die')

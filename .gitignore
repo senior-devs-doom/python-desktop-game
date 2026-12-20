@@ -1,4 +1,8 @@
-# Ignore virtual environment folder
 venv/
-dist/
+.venv/
 build/
+dist/
+__pycache__/
+*.pyc
+*.zip
+.custodes/
